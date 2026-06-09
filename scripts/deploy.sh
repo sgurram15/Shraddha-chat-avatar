@@ -3,7 +3,7 @@
 # from the root .env, then deploy. Run from anywhere; it finds the repo root.
 set -euo pipefail
 
-APP="avatar-ed"
+APP="avatar-shraddha"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"

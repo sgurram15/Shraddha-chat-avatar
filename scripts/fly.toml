@@ -1,6 +1,6 @@
 # Fly.io config for the Avatar app. Deploy with scripts/deploy.sh.
-app = "avatar-ed"
-primary_region = "sjc"               # closest Fly region to the Supabase us-west-2 (Oregon) DB
+app = "avatar-shraddha"
+primary_region = "dub"               # closest Fly region to the Supabase eu-west-1 (Ireland) DB
 
 [env]
   PORT = "8000"                      # matches the Dockerfile's uvicorn --port
