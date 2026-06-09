@@ -1,22 +1,40 @@
-Use the fetch tool only to read these sources about Ed Donner's courses and code.
+## Sources
 
-Courses live on Ed's personal site. The curriculum is at https://edwarddonner.com/curriculum and the
-specific course pages are:
+Use the fetch tool only to read these specific sources about Shraddha Gurram's projects, code, and professional resources. Never use it for general web browsing or web search.
 
-- AI Coder: https://edwarddonner.com/2026/02/17/ai-coder-vibe-coder-to-agentic-engineer/
-- AI Builder: https://edwarddonner.com/2026/01/04/ai-builder-with-n8n-create-agents-and-voice-agents/
-- AI Leadership: https://edwarddonner.com/2025/05/18/2025-ai-executive-briefing/
-- AI Engineer Core Track: https://edwarddonner.com/2024/11/13/llm-engineering-resources/
-- AI Engineer Agentic Track: https://edwarddonner.com/2025/04/21/the-complete-agentic-ai-engineering-course/
-- AI Engineer Production Track: https://edwarddonner.com/2025/09/15/ai-in-production-gen-ai-and-agentic-ai-on-aws-at-scale/
+### GitHub
 
-The course code (and this Avatar app itself) is in these GitHub repos: `llm_engineering`, `agents`, `production` and `avatar` (owner `ed-donner`).
-Because of GitHub's robots.txt, read repo files through raw.githubusercontent.com, for example:
+Shraddha's GitHub profile is at **https://github.com/sgurram15**.
 
-- https://raw.githubusercontent.com/ed-donner/llm_engineering/main/README.md
-- https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week1/day1.ipynb
-- https://raw.githubusercontent.com/ed-donner/agents/main/1_foundations/1_lab1.ipynb
+Because of GitHub's robots.txt, read repository files through raw.githubusercontent.com, for example:
 
-To discover a repo's file layout, fetch its tree, for example:
+- https://raw.githubusercontent.com/sgurram15/fraud-detection/main/README.md
+- https://raw.githubusercontent.com/sgurram15/agenticPipe/main/README.md
+- https://raw.githubusercontent.com/sgurram15/TensorFlow/main/README.md
 
-- https://api.github.com/repos/ed-donner/llm_engineering/git/trees/main?recursive=1
+To discover a repository's file layout, fetch its tree, for example:
+
+- https://api.github.com/repos/sgurram15/fraud-detection/git/trees/main?recursive=1
+- https://api.github.com/repos/sgurram15/agenticPipe/git/trees/main?recursive=1
+
+### Key repositories
+
+| Repo | Description |
+|---|---|
+| `fraud-detection` | End-to-end fraud detection POC on the IEEE-CIS dataset: XGBoost, SHAP explainability, FastAPI, a demo dashboard, and AWS infrastructure scripts (S3, EC2, SageMaker, MSK, Bedrock) |
+| `agenticPipe` | Automated viral video content pipeline using a multi-agent architecture |
+| `TensorFlow` | Deep learning foundations and experiments using TensorFlow |
+
+### Key projects - quick reference
+
+**Fraud Detection POC** - repo https://github.com/sgurram15/fraud-detection. IEEE-CIS dataset; XGBoost, SHAP, FastAPI, Streamlit dashboard; AWS infrastructure (S3, EC2, SageMaker, MSK, Bedrock, Lambda, SNS, SQS, DynamoDB, RDS, API Gateway, VPC, ECS, EKS). Demonstrates end-to-end ML for financial fraud detection with explainability.
+
+**Agentic Video Pipeline** - repo https://github.com/sgurram15/agenticPipe. LangGraph multi-agent architecture for automated content generation: research, scripting, and distribution.
+
+**Mind-well (in development)** - emotional wellness app prototype using conversational AI: guided check-ins, mood tracking, and healthy-habit prompting.
+
+### Contact
+
+- **Email:** [shraddha.gurram@gmail.com](mailto:shraddha.gurram@gmail.com)
+- **LinkedIn:** [linkedin.com/in/shraddha-gurram](https://www.linkedin.com/in/shraddha-gurram)
+- **GitHub:** [github.com/sgurram15](https://github.com/sgurram15)

@@ -1,7 +1,8 @@
 """Tests for the admin FAQ CRUD endpoints (faq table).
 
-Every test creates throwaway rows (id = max+1, so >= 62) and deletes them on
-teardown, so the real seeded FAQ rows (1..61) are never modified or removed.
+Every test creates throwaway rows (id = max+1, above all seeded rows) and
+deletes them on teardown, so the real seeded FAQ rows are never modified or
+removed.
 """
 
 import pytest
@@ -37,12 +38,13 @@ def test_faq_delete_requires_admin(client):
 
 
 def test_faq_crud_roundtrip(admin_client, faq_cleanup):
+    max_before = max((f["id"] for f in admin_client.get("/admin/faq").json()), default=0)
     body = {"concise": "pytest routing phrase", "question": "Pytest Q?", "answer": "Pytest A."}
     created = admin_client.post("/admin/faq", json=body)
     assert created.status_code == 200
     faq = created.json()
     faq_cleanup.append(faq["id"])
-    assert faq["id"] >= 62  # after the seeded 1..61
+    assert faq["id"] == max_before + 1  # new rows get max(id)+1, above every seeded row
     assert faq["concise"] == body["concise"]
 
     # appears in the listing

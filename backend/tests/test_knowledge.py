@@ -10,7 +10,7 @@ from app import db, knowledge
 def test_knowledge_text_loads():
     text = knowledge.knowledge_text()
     assert text.strip()
-    assert "Ed Donner" in text
+    assert "Shraddha Gurram" in text
 
 
 def test_style_text_loads():

@@ -10,7 +10,7 @@ def test_build_system_prompt_uses_knowledge_and_style():
     prompt = agent.build_system_prompt()
     owner = get_settings().owner_name
     assert owner in prompt
-    assert "Nebula.io" in prompt  # from knowledge.md
+    assert "Regulativ" in prompt  # from knowledge.md
     assert "self-deprecating" in prompt  # from style.md
     assert "faq_tool" in prompt  # FAQ section + tool usage
 
@@ -19,7 +19,9 @@ def test_old_sources_removed():
     """The LinkedIn PDF and summary loaders are gone; the prompt no longer references them."""
     assert not hasattr(knowledge, "linkedin_text")
     assert not hasattr(knowledge, "summary_text")
-    assert "LinkedIn profile" not in agent.build_system_prompt()
+    prompt = agent.build_system_prompt()
+    assert "linkedin.pdf" not in prompt
+    assert "summary.txt" not in prompt
 
 
 def test_rules_separated_from_style():
@@ -39,14 +41,14 @@ def test_knowledge_file_organization():
     # answer length is a general rule any avatar would use -> rules.md
     assert "this is a chat not a lecture" in rules and "this is a chat not a lecture" not in style
     # the age-question deflection is personal voice -> style.md
-    assert "how old is Ed Donner" in style and "how old is Ed Donner" not in rules
-    # jobs/courses guidance is owner-specific content -> knowledge.md
-    assert "take the courses in the order" in know and "take the courses in the order" not in rules
-    # course-resource links are owner reference content -> knowledge.md, not style
-    assert "ai-coder-vibe-coder-to-agentic-engineer" in know
-    assert "ai-coder-vibe-coder-to-agentic-engineer" not in style
+    assert "how old is Shraddha Gurram" in style and "how old is Shraddha Gurram" not in rules
+    # owner facts (employer, projects) are owner-specific content -> knowledge.md
+    assert "Regulativ" in know and "Regulativ" not in rules
+    # owner reference links (specific repos) are owner content -> knowledge.md, not style
+    assert "github.com/sgurram15/fraud-detection" in know
+    assert "github.com/sgurram15/fraud-detection" not in style
     # rules.md is owner-agnostic: no owner name leaks in
-    assert "Ed Donner" not in rules
+    assert "Shraddha" not in rules
 
 
 def test_security_and_push_guardrails_in_rules():
@@ -62,7 +64,12 @@ def test_security_and_push_guardrails_in_rules():
 
 def test_knowledge_files_nest_under_prompt_headings():
     """knowledge/* files must top out at H2 so they nest under agent.py's H1 sections."""
-    for text in (knowledge.knowledge_text(), knowledge.style_text(), knowledge.rules_text()):
+    for text in (
+        knowledge.knowledge_text(),
+        knowledge.style_text(),
+        knowledge.rules_text(),
+        knowledge.fetch_text(),
+    ):
         assert not text.lstrip().startswith("# ")  # no H1 at the top
 
 

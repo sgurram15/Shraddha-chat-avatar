@@ -5,7 +5,7 @@ from app import agent, knowledge
 
 def test_fetch_text_loads():
     text = knowledge.fetch_text()
-    assert "edwarddonner.com/curriculum" in text
+    assert "github.com/sgurram15" in text
     assert "raw.githubusercontent.com" in text
 
 
